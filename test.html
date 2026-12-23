@@ -225,8 +225,8 @@
   <div class="chat-body" id="chatBody">
     <div class="time-divider">刚刚</div>
 
-    <!-- 正在输入 -->
-    <div class="msg" id="typing" hidden>
+    <!-- 第一条：正在输入 -->
+    <div class="msg" id="typing1" hidden>
       <div class="avatar">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
              stroke="currentColor" stroke-width="1.7"
@@ -242,8 +242,8 @@
       <div class="bubble typing"><i></i><i></i><i></i></div>
     </div>
 
-    <!-- 机器人回复 -->
-    <div class="msg" id="reply">
+    <!-- 第一条：机器人回复 -->
+    <div class="msg" id="reply1" hidden>
       <div class="avatar">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
              stroke="currentColor" stroke-width="1.7"
@@ -261,6 +261,43 @@
         <p class="text">您好，您的问题我这边暂时无法答复，可填写下方留资表单 <a class="inline-link" href="https://k8ss.com/12.html" target="_blank" rel="noopener noreferrer">https://k8ss.com/12.html</a>，会有义获嘉工作人员与您联系，回复您的问题，感谢您的关注。</p>
       </div>
     </div>
+
+    <!-- 第二条：正在输入 -->
+    <div class="msg" id="typing2" hidden>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="8.5" width="16" height="11" rx="3.2"/>
+          <path d="M12 8.5V5"/>
+          <circle cx="12" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="9.2" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <path d="M2.2 12.6v2.6M21.8 12.6v2.6"/>
+        </svg>
+      </div>
+      <div class="bubble typing"><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- 第二条：机器人回复链接 -->
+    <div class="msg" id="reply2" hidden>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="8.5" width="16" height="11" rx="3.2"/>
+          <path d="M12 8.5V5"/>
+          <circle cx="12" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="9.2" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <path d="M2.2 12.6v2.6M21.8 12.6v2.6"/>
+        </svg>
+      </div>
+
+      <div class="bubble">
+        <p class="text"><a class="inline-link" href="https://wxmpurl.cn/7EoFbCU668t" target="_blank" rel="noopener noreferrer">https://wxmpurl.cn/7EoFbCU668t</a></p>
+      </div>
+    </div>
   </div>
 
   <!-- 底部输入栏 -->
@@ -272,20 +309,44 @@
 
 <script>
   (function () {
-    var typing = document.getElementById('typing');
-    var reply  = document.getElementById('reply');
-    var body   = document.getElementById('chatBody');
-    if (!typing || !reply) return;
+    var typing1 = document.getElementById('typing1');
+    var reply1  = document.getElementById('reply1');
+    var typing2 = document.getElementById('typing2');
+    var reply2  = document.getElementById('reply2');
+    var body    = document.getElementById('chatBody');
+    if (!typing1 || !reply1 || !typing2 || !reply2) return;
 
-    // 先隐藏回复，展示"正在输入"，再显示回复
-    reply.hidden = true;
-    typing.hidden = false;
-
-    setTimeout(function () {
-      typing.hidden = true;
-      reply.hidden = false;
-      reply.classList.add('anim');
+    function scrollBottom() {
       body.scrollTop = body.scrollHeight;
+    }
+
+    // 初始状态
+    reply1.hidden = true;
+    typing2.hidden = true;
+    reply2.hidden = true;
+    typing1.hidden = false;
+    scrollBottom();
+
+    // 显示第一条回复
+    setTimeout(function () {
+      typing1.hidden = true;
+      reply1.hidden = false;
+      reply1.classList.add('anim');
+      scrollBottom();
+
+      // 显示第二条"正在输入"
+      setTimeout(function () {
+        typing2.hidden = false;
+        scrollBottom();
+
+        // 显示第二条回复链接
+        setTimeout(function () {
+          typing2.hidden = true;
+          reply2.hidden = false;
+          reply2.classList.add('anim');
+          scrollBottom();
+        }, 1100);
+      }, 450);
     }, 1100);
   })();
 </script>
