@@ -1,6 +1,315 @@
-<html>
-  <body>
-    <img src="https://assets-cdn-01.marketup.cn/marketup/company/659/2026/1222/open/20261222115925811-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BA%8C%E7%BB%B4%E7%A0%81PAGE01tfh750yekzu.jpg" />
-    <a href="https://sfhlf0jclcr.marketup.cn/web/launchMA?path=%2Fpages%2Fscene%2Fscene&query=scene%3D788b7d327df7a8b4aab6b5239c2d94ce">跳转测试</a>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>在线客服</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  [hidden]{display:none !important;}
+
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#1f2d3d;
+    background:radial-gradient(1000px 600px at 50% -10%,#e8f0ff 0%,#eef1f6 55%,#e9edf4 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ============ 聊天容器 ============ */
+  .chat{
+    width:100%;
+    max-width:430px;
+    height:min(720px,calc(100vh - 32px));
+    height:min(720px,calc(100dvh - 32px));
+    display:flex;
+    flex-direction:column;
+    background:#f5f7fb;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 18px 50px rgba(31,45,61,.14),0 2px 6px rgba(31,45,61,.06);
+  }
+
+  /* ============ 顶部栏 ============ */
+  .chat-header{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:14px 18px;
+    color:#fff;
+    background:linear-gradient(135deg,#4d8dff 0%,#2b6ef6 55%,#1f5ae0 100%);
+    box-shadow:0 2px 12px rgba(43,110,246,.28);
+  }
+  .avatar{
+    flex:0 0 auto;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#2b6ef6;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(31,45,61,.14);
+  }
+  .header-info{min-width:0;}
+  .name{font-size:15px;font-weight:600;letter-spacing:.2px;}
+  .status{
+    margin-top:3px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:11.5px;
+    color:rgba(255,255,255,.85);
+  }
+  .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#6ff0a8;
+    box-shadow:0 0 0 2px rgba(111,240,168,.28);
+  }
+
+  /* ============ 消息区 ============ */
+  .chat-body{
+    flex:1 1 auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    padding:18px 16px 22px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#f5f7fb 0%,#eef2f8 100%);
+  }
+  .time-divider{
+    align-self:center;
+    padding:3px 12px;
+    font-size:12px;
+    color:#9aa5b6;
+    background:rgba(255,255,255,.75);
+    border-radius:10px;
+  }
+
+  .msg{display:flex;align-items:flex-start;gap:10px;}
+
+  .msg .bubble{
+    max-width:calc(100% - 50px);
+    padding:12px 15px;
+    font-size:15px;
+    line-height:1.65;
+    background:#fff;
+    border-radius:4px 16px 16px 16px;
+    box-shadow:0 1px 2px rgba(31,45,61,.06),0 6px 18px rgba(31,45,61,.05);
+    word-break:break-word;
+  }
+  .msg .bubble .text{margin:0;}
+
+  /* ============ 二维码卡片 ============ */
+  .qr-card{
+    margin-top:12px;
+    padding:12px 12px 10px;
+    text-align:center;
+    background:linear-gradient(180deg,#f7faff 0%,#eef4ff 100%);
+    border:1px dashed #cfe0ff;
+    border-radius:14px;
+  }
+  .qr-card img{
+    display:block;
+    width:172px;
+    height:172px;
+    margin:0 auto;
+    padding:4px;
+    background:#fff;
+    border-radius:8px;
+    object-fit:contain;
+    -webkit-touch-callout:default;   /* 保证手机可长按识别 */
+  }
+  .qr-tip{
+    margin-top:9px;
+    font-size:12px;
+    color:#7a8699;
+    letter-spacing:.3px;
+  }
+
+  /* ============ 正在输入 ============ */
+  .typing{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    padding:15px 17px;
+  }
+  .typing i{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:#c3cbdb;
+    animation:blink 1.2s infinite ease-in-out;
+  }
+  .typing i:nth-child(2){animation-delay:.18s;}
+  .typing i:nth-child(3){animation-delay:.36s;}
+  @keyframes blink{
+    0%,60%,100%{opacity:.35;transform:translateY(0);}
+    30%{opacity:1;transform:translateY(-3px);}
+  }
+
+  /* ============ 消息进入动画 ============ */
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(12px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .msg.anim{animation:riseIn .42s cubic-bezier(.22,1,.36,1) both;}
+
+  /* ============ 底部输入栏（装饰） ============ */
+  .chat-footer{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    background:#fff;
+    border-top:1px solid #eef1f6;
+  }
+  .input-fake{
+    flex:1;
+    height:40px;
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    font-size:14px;
+    color:#a8b2c2;
+    background:#f2f4f8;
+    border-radius:20px;
+  }
+  .send-btn{
+    height:40px;
+    padding:0 18px;
+    font-size:14px;
+    font-weight:500;
+    color:#fff;
+    background:linear-gradient(135deg,#4d8dff,#2b6ef6);
+    border:0;
+    border-radius:20px;
+    cursor:pointer;
+  }
+  .send-btn:active{transform:scale(.97);}
+
+  /* ============ 手机端全屏 ============ */
+  @media (max-width:480px){
+    body{padding:0;}
+    .chat{
+      max-width:none;
+      height:100vh;
+      height:100dvh;
+      border-radius:0;
+      box-shadow:none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="chat">
+  <!-- 顶部栏 -->
+  <div class="chat-header">
+    <div class="avatar">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+           stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="8.5" width="16" height="11" rx="3.2"/>
+        <path d="M12 8.5V5"/>
+        <circle cx="12" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+        <circle cx="9.2" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+        <circle cx="14.8" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+        <path d="M2.2 12.6v2.6M21.8 12.6v2.6"/>
+      </svg>
+    </div>
+    <div class="header-info">
+      <div class="name">智能客服</div>
+      <div class="status"><span class="dot"></span>在线 · 通常立即回复</div>
+    </div>
+  </div>
+
+  <!-- 消息区 -->
+  <div class="chat-body" id="chatBody">
+    <div class="time-divider">刚刚</div>
+
+    <!-- 正在输入 -->
+    <div class="msg" id="typing" hidden>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="8.5" width="16" height="11" rx="3.2"/>
+          <path d="M12 8.5V5"/>
+          <circle cx="12" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="9.2" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <path d="M2.2 12.6v2.6M21.8 12.6v2.6"/>
+        </svg>
+      </div>
+      <div class="bubble typing"><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- 机器人回复 -->
+    <div class="msg" id="reply">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="8.5" width="16" height="11" rx="3.2"/>
+          <path d="M12 8.5V5"/>
+          <circle cx="12" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="9.2" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <path d="M2.2 12.6v2.6M21.8 12.6v2.6"/>
+        </svg>
+      </div>
+
+      <div class="bubble">
+        <p class="text">您可以长按扫描下方的二维码提交工单进行反馈</p>
+
+        <div class="qr-card">
+          <img
+            src="https://assets-cdn-01.marketup.cn/marketup/company/659/2026/1222/open/20261222115925811-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BA%8C%E7%BB%B4%E7%A0%81PAGE01tfh750yekzu.jpg"
+            alt="提交工单二维码" />
+          <div class="qr-tip">长按识别二维码</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部输入栏 -->
+  <div class="chat-footer">
+    <div class="input-fake">请输入您的问题…</div>
+    <button class="send-btn" type="button">发送</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var typing = document.getElementById('typing');
+    var reply  = document.getElementById('reply');
+    var body   = document.getElementById('chatBody');
+    if (!typing || !reply) return;
+
+    // 先隐藏回复，展示"正在输入"，再显示回复
+    reply.hidden = true;
+    typing.hidden = false;
+
+    setTimeout(function () {
+      typing.hidden = true;
+      reply.hidden = false;
+      reply.classList.add('anim');
+      body.scrollTop = body.scrollHeight;
+    }, 1100);
+  })();
+</script>
+
+</body>
 </html>
