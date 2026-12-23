@@ -110,32 +110,15 @@
   }
   .msg .bubble .text{margin:0;}
 
-  /* ============ 二维码卡片 ============ */
-  .qr-card{
-    margin-top:12px;
-    padding:12px 12px 10px;
-    text-align:center;
-    background:linear-gradient(180deg,#f7faff 0%,#eef4ff 100%);
-    border:1px dashed #cfe0ff;
-    border-radius:14px;
+  /* 气泡内文字链接 */
+  .bubble a.inline-link{
+    color:#2b6ef6;
+    text-decoration:underline;
+    text-underline-offset:2px;
+    word-break:break-all;
+    -webkit-tap-highlight-color:transparent;
   }
-  .qr-card img{
-    display:block;
-    width:172px;
-    height:172px;
-    margin:0 auto;
-    padding:4px;
-    background:#fff;
-    border-radius:8px;
-    object-fit:contain;
-    -webkit-touch-callout:default;   /* 保证手机可长按识别 */
-  }
-  .qr-tip{
-    margin-top:9px;
-    font-size:12px;
-    color:#7a8699;
-    letter-spacing:.3px;
-  }
+  .bubble a.inline-link:hover{color:#1f5ae0;}
 
   /* ============ 正在输入 ============ */
   .typing{
@@ -210,6 +193,9 @@
       box-shadow:none;
     }
   }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;}
+  }
 </style>
 </head>
 <body>
@@ -272,14 +258,7 @@
       </div>
 
       <div class="bubble">
-        <p class="text">您可以长按扫描下方的二维码提交工单进行反馈</p>
-
-        <div class="qr-card">
-          <img
-            src="https://assets-cdn-01.marketup.cn/marketup/company/659/2026/1222/open/20261222115925811-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BA%8C%E7%BB%B4%E7%A0%81PAGE01tfh750yekzu.jpg"
-            alt="提交工单二维码" />
-          <div class="qr-tip">长按识别二维码</div>
-        </div>
+        <p class="text">您好，您的问题我这边暂时无法答复，可填写下方留资表单 <a class="inline-link" href="https://k8ss.com/12.html" target="_blank" rel="noopener noreferrer">https://k8ss.com/12.html</a>，会有义获嘉工作人员与您联系，回复您的问题，感谢您的关注。</p>
       </div>
     </div>
   </div>
