@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>提交工单 · 扫码反馈</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+  :root{
+    --blue:#2b6ef6;
+    --blue-light:#4d8dff;
+    --ink:#132038;
+    --muted:#6b7a94;
+    --line:#e8eefb;
+  }
+
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px calc(28px + env(safe-area-inset-bottom));
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 520px at 8% -12%, rgba(107,160,255,.42), transparent 62%),
+      radial-gradient(760px 520px at 102% 4%, rgba(146,124,255,.34), transparent 58%),
+      radial-gradient(900px 620px at 50% 118%, rgba(52,200,255,.26), transparent 62%),
+      linear-gradient(160deg,#0e1a38 0%,#132a5e 48%,#0c2047 100%);
+    background-attachment:fixed;
+  }
+
+  /* ============ 卡片 ============ */
+  .card{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    padding:32px 24px 26px;
+    text-align:center;
+    border-radius:28px;
+    background:linear-gradient(180deg,#ffffff 0%,#fbfcff 100%);
+    box-shadow:
+      0 32px 74px rgba(3,14,40,.48),
+      0 2px 0 rgba(255,255,255,.75) inset;
+    animation:cardIn .6s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes cardIn{
+    from{opacity:0;transform:translateY(20px) scale(.97);}
+    to{opacity:1;transform:none;}
+  }
+
+  /* 顶部图标徽章 */
+  .badge{
+    width:62px;height:62px;
+    margin:0 auto 16px;
+    display:grid;place-items:center;
+    color:#fff;
+    border-radius:19px;
+    background:linear-gradient(135deg,var(--blue-light),var(--blue));
+    box-shadow:0 12px 26px rgba(43,110,246,.38), 0 1px 0 rgba(255,255,255,.5) inset;
+  }
+
+  h1{
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:.4px;
+  }
+  .sub{
+    margin-top:8px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+
+  /* ============ 二维码 ============ */
+  .qr-frame{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin:24px auto 0;
+    padding:10px;
+    border-radius:20px;
+    background:#fff;
+    border:1px solid var(--line);
+    box-shadow:
+      0 10px 26px rgba(23,58,126,.10),
+      0 0 0 7px rgba(43,110,246,.055);
+    overflow:hidden;
+  }
+  .qr-frame img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:10px;
+    -webkit-touch-callout:default; /* 保证手机端可长按识别 */
+  }
+  /* 扫描线动效 */
+  .qr-frame::after{
+    content:"";
+    position:absolute;
+    left:12px;right:12px;
+    height:2px;
+    border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--blue-light),transparent);
+    box-shadow:0 0 14px 2px rgba(77,141,255,.65);
+    pointer-events:none;
+    animation:scan 3s ease-in-out infinite;
+  }
+  @keyframes scan{
+    0%{top:12px;opacity:0;}
+    12%{opacity:.95;}
+    50%{top:calc(100% - 14px);opacity:.95;}
+    88%{opacity:.35;}
+    100%{top:12px;opacity:0;}
+  }
+
+  /* ============ 长按提示 ============ */
+  .hint{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    margin-top:22px;
+    font-size:15px;
+    font-weight:600;
+    color:var(--blue);
+    letter-spacing:.3px;
+  }
+  .pulse{
+    position:relative;
+    width:18px;height:18px;
+    display:grid;place-items:center;
+    flex:0 0 auto;
+  }
+  .pulse i{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--blue);
+    display:block;
+  }
+  .pulse::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid rgba(43,110,246,.55);
+    animation:ripple 1.9s ease-out infinite;
+  }
+  @keyframes ripple{
+    0%{transform:scale(.45);opacity:.85;}
+    100%{transform:scale(1.7);opacity:0;}
+  }
+  .hint-sub{
+    margin-top:8px;
+    font-size:12.5px;
+    color:#8b98ad;
+    line-height:1.6;
+  }
+
+  /* ============ 分隔线 ============ */
+  .divider{
+    height:1px;
+    margin:22px 6px 18px;
+    background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+  }
+
+  /* ============ 步骤 ============ */
+  .steps{
+    list-style:none;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:0 4px;
+  }
+  .steps li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    color:#5c6b83;
+    line-height:1.5;
+  }
+  .num{
+    flex:0 0 auto;
+    width:20px;height:20px;
+    display:grid;place-items:center;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--blue);
+    background:rgba(43,110,246,.10);
+    border-radius:50%;
+  }
+
+  /* ============ 页脚提示 ============ */
+  .foot-tip{
+    margin-top:20px;
+    font-size:12.5px;
+    text-align:center;
+    line-height:1.6;
+    color:rgba(255,255,255,.52);
+  }
+  .desktop-only{display:none;}
+  @media (hover:hover) and (pointer:fine){
+    .desktop-only{display:block;}
+  }
+
+  /* ============ 小屏适配 ============ */
+  @media (max-width:400px){
+    .card{padding:26px 18px 22px;border-radius:24px;}
+    .qr-frame{width:190px;height:190px;}
+    h1{font-size:19.5px;}
+    .steps li{font-size:12.5px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <!-- 顶部徽章 -->
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 3v5h5"/>
+        <path d="M9 13h6M9 17h4"/>
+      </svg>
+    </div>
+
+    <h1>提交工单</h1>
+    <p class="sub">遇到问题？扫码反馈给我们<br>我们会尽快为您处理</p>
+
+    <!-- 二维码 -->
+    <div class="qr-frame">
+      <img
+        src="https://assets-cdn-01.marketup.cn/marketup/company/659/2026/1222/open/20261222115925811-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BA%8C%E7%BB%B4%E7%A0%81PAGE01tfh750yekzu.jpg"
+        alt="提交工单二维码" />
+    </div>
+
+    <!-- 长按提示 -->
+    <div class="hint">
+      <span class="pulse" aria-hidden="true"><i></i></span>
+      长按识别二维码
+    </div>
+    <p class="hint-sub">识别后填写问题描述与联系方式即可提交</p>
+
+    <div class="divider"></div>
+
+    <!-- 操作步骤 -->
+    <ul class="steps">
+      <li><span class="num">1</span>长按上方二维码图片</li>
+      <li><span class="num">2</span>选择「识别图中的二维码」</li>
+      <li><span class="num">3</span>填写信息并提交工单</li>
+    </ul>
+  </main>
+
+  <p class="foot-tip desktop-only">请使用手机扫描此二维码</p>
+  <p class="foot-tip">无法识别？截图保存后在微信「扫一扫」中选择图片</p>
+
+</body>
+</html>
